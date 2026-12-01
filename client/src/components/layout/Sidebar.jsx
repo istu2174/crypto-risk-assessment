@@ -50,9 +50,9 @@ function ItemIcon({ d }) {
 
 export default function Sidebar() {
   return (
-    <aside className="hidden w-60 shrink-0 border-r border-black/[0.06] bg-white md:flex md:flex-col">
+    <aside className="hidden w-60 shrink-0 border-r border-line md:flex md:flex-col">
       <nav className="flex flex-col gap-1 p-4">
-        <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-zinc-400">
+        <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-dim">
           Menu
         </p>
         {NAV_ITEMS.map((item) => (
@@ -60,21 +60,21 @@ export default function Sidebar() {
             {({ isActive }) => (
               <span
                 className={`relative flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors ${
-                  isActive ? '' : 'hover:bg-[#f5f5f7]'
+                  isActive ? '' : 'hover:bg-surface-2'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="sidebar-active-pill"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-xl bg-[#06c]/10"
+                    className="absolute inset-0 rounded-xl bg-accent/10"
                   />
                 )}
                 <span
                   className={`relative flex items-center gap-3 text-sm font-medium transition-colors ${
                     isActive
-                      ? 'text-[#06c]'
-                      : 'text-zinc-600 hover:text-zinc-900'
+                      ? 'text-accent'
+                      : 'text-ink/70 hover:text-ink'
                   }`}
                 >
                   <ItemIcon d={item.icon} />

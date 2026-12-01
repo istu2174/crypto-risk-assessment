@@ -5,12 +5,12 @@ import { useAuth } from '../../context/AuthContext.jsx';
 import Logo from './Logo.jsx';
 
 /**
- * Navbar — header global ala Apple.com: tipis, translucent (blur + saturate).
+ * Navbar — header global: tipis, translucent (blur + saturate).
  *
  * Motion:
  *   - Pill abu di item aktif pakai layoutId → pas pindah halaman, pill-nya
  *     "geser" mulus dari menu lama ke menu baru (shared layout animation).
- *   - Pas halaman di-scroll, navbar dapet shadow halus biar kerasa "ngambang".
+ *   - Pas halaman di-scroll, navbar dapet garis bawah + latar lebih pekat.
  */
 // shortLabel dipakai di layar sempit biar navbar gak overflow horizontal.
 // "Home" disembunyiin di mobile — logo udah nge-link ke home.
@@ -30,10 +30,8 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b bg-white/80 backdrop-blur-xl backdrop-saturate-150 transition-shadow duration-300 ${
-        scrolled
-          ? 'border-black/[0.06] shadow-[0_8px_24px_-12px_rgba(0,0,0,0.15)]'
-          : 'border-black/[0.08]'
+      className={`sticky top-0 z-40 border-b backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 ${
+        scrolled ? 'border-line bg-bg/85' : 'border-transparent bg-bg/40'
       }`}
     >
       <nav className="mx-auto flex h-12 max-w-6xl items-center justify-between px-3 sm:px-6 lg:px-8">
@@ -53,14 +51,14 @@ export default function Navbar() {
                     <motion.span
                       layoutId="nav-active-pill"
                       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-[#1d1d1f]/[0.06]"
+                      className="absolute inset-0 rounded-full bg-white/[0.07]"
                     />
                   )}
                   <span
                     className={`relative text-[13px] transition-colors ${
                       isActive
-                        ? 'font-medium text-zinc-900'
-                        : 'text-zinc-500 hover:text-zinc-900'
+                        ? 'font-medium text-ink'
+                        : 'text-muted hover:text-ink'
                     }`}
                   >
                     {/* Label pendek di mobile, label penuh mulai sm */}
@@ -80,7 +78,7 @@ export default function Navbar() {
           >
             <Link
               to={isAuthenticated ? '/dashboard' : '/login'}
-              className="inline-block whitespace-nowrap rounded-full bg-[#06c] px-3 py-1 text-[12px] font-medium text-white transition-colors hover:bg-[#0077ed] sm:px-3.5"
+              className="inline-block whitespace-nowrap rounded-full bg-accent px-3 py-1 text-[12px] font-medium text-accent-ink transition-colors hover:bg-accent-hover sm:px-3.5"
             >
               {isAuthenticated ? 'Dashboard' : 'Launch App'}
             </Link>

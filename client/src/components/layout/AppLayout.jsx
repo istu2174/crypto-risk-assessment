@@ -26,25 +26,25 @@ export default function AppLayout() {
 
   return (
     <PortfolioProvider>
-      <div className="flex min-h-screen flex-col bg-transparent text-[#1d1d1f]">
+      <div className="flex min-h-screen flex-col bg-transparent text-ink">
         {/* Topbar */}
-        <header className="sticky top-0 z-30 border-b border-black/[0.06] bg-white/80 backdrop-blur-xl">
+        <header className="sticky top-0 z-30 border-b border-line bg-bg/80 backdrop-blur-xl">
           <div className="flex h-14 items-center justify-between px-4 sm:px-6">
             <Logo tone="light" size="sm" />
             <div className="flex items-center gap-3">
               {walletAddress && (
-                <span className="hidden items-center gap-2 rounded-full bg-[#f5f5f7] px-3 py-1.5 text-xs sm:inline-flex">
-                  <span className="font-mono text-zinc-700">
+                <span className="hidden items-center gap-2 rounded-full bg-surface-2 px-3 py-1.5 text-xs sm:inline-flex">
+                  <span className="font-mono text-ink/80">
                     {shortenAddress(walletAddress, 5)}
                   </span>
-                  <span className="rounded-full bg-white px-1.5 py-0.5 font-medium text-[#06c]">
+                  <span className="rounded-full bg-surface px-1.5 py-0.5 font-medium text-accent">
                     {chainLabel(chain)}
                   </span>
                 </span>
               )}
               <button
                 onClick={handleLogout}
-                className="rounded-full border border-black/10 px-3.5 py-1.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-[#f5f5f7]"
+                className="rounded-full border border-line px-3.5 py-1.5 text-sm font-medium text-ink/80 transition-colors hover:bg-surface-2"
               >
                 Disconnect
               </button>
@@ -52,14 +52,14 @@ export default function AppLayout() {
           </div>
 
           {/* Nav mobile */}
-          <nav className="flex gap-1 overflow-x-auto border-t border-black/[0.06] px-3 py-2 md:hidden">
+          <nav className="flex gap-1 overflow-x-auto border-t border-line px-3 py-2 md:hidden">
             {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
                   `whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
-                    isActive ? 'bg-[#06c]/10 text-[#06c]' : 'text-zinc-500'
+                    isActive ? 'bg-accent/10 text-accent' : 'text-muted'
                   }`
                 }
               >

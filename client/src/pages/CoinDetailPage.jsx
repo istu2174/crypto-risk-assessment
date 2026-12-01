@@ -40,7 +40,7 @@ export default function CoinDetailPage() {
         action={
           <Link
             to="/dashboard"
-            className="rounded-full bg-[#06c] px-5 py-2 text-sm font-medium text-white hover:bg-[#0077ed]"
+            className="rounded-full bg-accent px-5 py-2 text-sm font-medium text-accent-ink hover:bg-accent-hover"
           >
             Ke Dashboard
           </Link>
@@ -51,31 +51,31 @@ export default function CoinDetailPage() {
 
   return (
     <div className="space-y-6">
-      <Link to="/dashboard" className="text-sm font-medium text-[#06c] hover:underline">
+      <Link to="/dashboard" className="text-sm font-medium text-accent hover:underline">
         &lsaquo; Kembali ke Dashboard
       </Link>
 
       {/* CoinHeader */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-black/5 bg-white p-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-surface p-6">
         <div className="flex items-center gap-4">
           {asset.image && (
             <img src={asset.image} alt="" className="h-12 w-12 rounded-full" />
           )}
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-semibold tracking-tight text-[#1d1d1f]">
+              <h1 className="text-2xl font-semibold tracking-tight text-ink">
                 {asset.name}
               </h1>
               <ChainIcon chain={asset.chainType} size="sm" />
             </div>
-            <p className="text-sm text-zinc-500">
+            <p className="text-sm text-muted">
               {asset.symbol} · {formatUsd(asset.priceUsd)}
             </p>
           </div>
         </div>
         <div className="text-right">
           <RiskBadge level={asset.riskLevel} />
-          <p className="mt-1 text-sm text-zinc-500">
+          <p className="mt-1 text-sm text-muted">
             Skor {totalPoints} / 12
           </p>
         </div>
@@ -83,25 +83,25 @@ export default function CoinDetailPage() {
 
       {/* VariableBreakdown */}
       <div>
-        <h2 className="mb-3 text-sm font-semibold text-[#1d1d1f]">
+        <h2 className="mb-3 text-sm font-semibold text-ink">
           Rincian per Variabel
         </h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {breakdown.map((b) => (
-            <div key={b.key} className="rounded-3xl border border-black/5 bg-white p-5">
+            <div key={b.key} className="rounded-2xl border border-line bg-surface p-5">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-zinc-500">{b.title}</span>
-                <span className="rounded-full bg-[#06c]/10 px-2 py-0.5 text-xs font-semibold text-[#06c]">
+                <span className="text-sm font-medium text-muted">{b.title}</span>
+                <span className="rounded-full bg-accent/10 px-2 py-0.5 text-xs font-semibold text-accent">
                   +{b.points}
                 </span>
               </div>
-              <div className="mt-2 text-xl font-semibold text-[#1d1d1f]">
+              <div className="mt-2 text-xl font-semibold text-ink">
                 <ValueDisplay
                   value={b.value}
                   type={b.type === 'currency' ? 'compact' : 'percent'}
                 />
               </div>
-              <div className="mt-2 text-xs text-zinc-500">
+              <div className="mt-2 text-xs text-muted">
                 {b.label} · {b.range}
               </div>
             </div>
@@ -110,11 +110,11 @@ export default function CoinDetailPage() {
       </div>
 
       {/* ClassificationExplainer — PRIORITAS */}
-      <div className="rounded-3xl border border-black/5 bg-white p-6">
-        <h2 className="text-sm font-semibold text-[#1d1d1f]">
+      <div className="rounded-2xl border border-line bg-surface p-6">
+        <h2 className="text-sm font-semibold text-ink">
           Mengapa {asset.symbol} mendapat label ini?
         </h2>
-        <p className="mt-1 text-sm text-zinc-500">
+        <p className="mt-1 text-sm text-muted">
           Setiap variabel menyumbang poin sesuai posisinya terhadap ambang batas.
           Total poin menentukan level risiko.
         </p>
@@ -123,14 +123,14 @@ export default function CoinDetailPage() {
           {breakdown.map((b) => (
             <li
               key={b.key}
-              className="flex items-center gap-4 rounded-2xl bg-[#f5f5f7] px-4 py-3"
+              className="flex items-center gap-4 rounded-2xl bg-surface-2 px-4 py-3"
             >
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-sm font-semibold text-[#06c]">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-surface text-sm font-semibold text-accent">
                 +{b.points}
               </span>
               <div className="min-w-0 flex-1">
-                <div className="text-sm font-medium text-[#1d1d1f]">{b.title}</div>
-                <div className="text-xs text-zinc-500">
+                <div className="text-sm font-medium text-ink">{b.title}</div>
+                <div className="text-xs text-muted">
                   Nilai masuk kategori <strong>{b.label}</strong> ({b.range}) →
                   menyumbang {b.points} poin.
                 </div>
@@ -140,10 +140,10 @@ export default function CoinDetailPage() {
         </ol>
 
         {/* Total + mapping level */}
-        <div className="mt-5 rounded-2xl border border-black/[0.06] p-4">
+        <div className="mt-5 rounded-2xl border border-line p-4">
           <div className="flex items-center justify-between">
-            <span className="text-sm text-zinc-500">Total skor</span>
-            <span className="text-lg font-semibold text-[#1d1d1f]">
+            <span className="text-sm text-muted">Total skor</span>
+            <span className="text-lg font-semibold text-ink">
               {totalPoints} / 12
             </span>
           </div>
@@ -155,8 +155,8 @@ export default function CoinDetailPage() {
                   key={l.level}
                   className={`flex items-center justify-between rounded-xl px-3 py-2 text-sm ${
                     isActive
-                      ? 'bg-[#1d1d1f] text-white'
-                      : 'bg-[#f5f5f7] text-zinc-500'
+                      ? 'bg-ink text-bg'
+                      : 'bg-surface-2 text-muted'
                   }`}
                 >
                   <span className="font-semibold">{l.level}</span>
@@ -175,16 +175,16 @@ export default function CoinDetailPage() {
       </div>
 
       {/* RawDataAccordion */}
-      <div className="rounded-3xl border border-black/5 bg-white p-6">
+      <div className="rounded-2xl border border-line bg-surface p-6">
         <button
           onClick={() => setRawOpen((v) => !v)}
-          className="flex w-full items-center justify-between text-sm font-semibold text-[#1d1d1f]"
+          className="flex w-full items-center justify-between text-sm font-semibold text-ink"
         >
           Data Mentah
-          <span className="text-zinc-400">{rawOpen ? '−' : '+'}</span>
+          <span className="text-dim">{rawOpen ? '−' : '+'}</span>
         </button>
         {rawOpen && (
-          <pre className="mt-4 overflow-x-auto rounded-2xl bg-[#1d1d1f] p-4 text-xs leading-relaxed text-zinc-200">
+          <pre className="mt-4 overflow-x-auto rounded-2xl border border-line bg-bg p-4 font-mono text-xs leading-relaxed text-ink/80">
             {JSON.stringify(
               {
                 coingeckoId: asset.coingeckoId,

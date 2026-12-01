@@ -52,7 +52,7 @@ export default function CompositionPage() {
         action={
           <Link
             to="/dashboard"
-            className="rounded-full bg-[#06c] px-5 py-2 text-sm font-medium text-white hover:bg-[#0077ed]"
+            className="rounded-full bg-accent px-5 py-2 text-sm font-medium text-accent-ink hover:bg-accent-hover"
           >
             Ke Dashboard
           </Link>
@@ -66,10 +66,10 @@ export default function CompositionPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-[#1d1d1f]">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink">
           Komposisi & Konsentrasi
         </h1>
-        <p className="mt-1 text-sm text-zinc-500">
+        <p className="mt-1 text-sm text-muted">
           Seberapa terdiversifikasi portofolio, diukur dengan Herfindahl-Hirschman
           Index (HHI).
         </p>
@@ -77,18 +77,18 @@ export default function CompositionPage() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Donut */}
-        <div className="rounded-3xl border border-black/5 bg-white p-6 lg:col-span-2">
-          <h2 className="mb-2 text-sm font-semibold text-[#1d1d1f]">
+        <div className="rounded-2xl border border-line bg-surface p-6 lg:col-span-2">
+          <h2 className="mb-2 text-sm font-semibold text-ink">
             Alokasi Aset
           </h2>
           <PortfolioComposition assets={assets} />
         </div>
 
         {/* HHI score card */}
-        <div className="rounded-3xl border border-black/5 bg-white p-6">
-          <h2 className="text-sm font-semibold text-[#1d1d1f]">Skor HHI</h2>
+        <div className="rounded-2xl border border-line bg-surface p-6">
+          <h2 className="text-sm font-semibold text-ink">Skor HHI</h2>
           <div className="mt-4 flex items-end gap-2">
-            <span className="text-5xl font-semibold tracking-tight text-[#1d1d1f]">
+            <span className="font-mono text-5xl font-medium tracking-tight text-ink">
               {formatNumber(hhi, 4)}
             </span>
           </div>
@@ -96,16 +96,16 @@ export default function CompositionPage() {
             {interp.label}
           </span>
 
-          <div className="mt-5 space-y-2 border-t border-black/[0.06] pt-4">
+          <div className="mt-5 space-y-2 border-t border-line pt-4">
             {HHI_LEVELS.slice().reverse().map((l) => (
               <div
                 key={l.label}
                 className={`flex items-center justify-between rounded-xl px-3 py-2 text-sm ${
-                  l.label === interp.label ? 'bg-[#f5f5f7]' : ''
+                  l.label === interp.label ? 'bg-surface-2' : ''
                 }`}
               >
                 <span className={`font-medium ${l.color}`}>{l.label}</span>
-                <span className="font-mono text-xs text-zinc-500">{l.range}</span>
+                <span className="font-mono text-xs text-muted">{l.range}</span>
               </div>
             ))}
           </div>
@@ -113,50 +113,50 @@ export default function CompositionPage() {
       </div>
 
       {/* HHI Formula Display — PRIORITAS spec */}
-      <div className="rounded-3xl border border-black/5 bg-white p-6">
-        <h2 className="text-sm font-semibold text-[#1d1d1f]">
+      <div className="rounded-2xl border border-line bg-surface p-6">
+        <h2 className="text-sm font-semibold text-ink">
           Bagaimana HHI Dihitung
         </h2>
-        <p className="mt-1 text-sm text-zinc-500">
+        <p className="mt-1 text-sm text-muted">
           HHI adalah jumlah kuadrat bobot tiap aset. Bobot = nilai aset ÷ total
           nilai portofolio.
         </p>
 
-        <div className="mt-4 rounded-2xl bg-[#f5f5f7] px-5 py-4 text-center">
-          <code className="text-[#06c]">HHI = Σ (wᵢ)²</code>
+        <div className="mt-4 rounded-2xl bg-surface-2 px-5 py-4 text-center">
+          <code className="text-accent">HHI = Σ (wᵢ)²</code>
         </div>
 
         {/* Perhitungan nyata */}
-        <div className="mt-4 overflow-x-auto rounded-2xl border border-black/[0.06]">
-          <table className="min-w-full divide-y divide-black/[0.06] text-sm">
-            <thead className="bg-[#f5f5f7] text-xs uppercase tracking-wide text-zinc-500">
+        <div className="mt-4 overflow-x-auto rounded-2xl border border-line">
+          <table className="min-w-full divide-y divide-line text-sm">
+            <thead className="bg-surface-2 text-xs uppercase tracking-wide text-muted">
               <tr>
                 <th className="px-4 py-2.5 text-left font-medium">Aset</th>
                 <th className="px-4 py-2.5 text-right font-medium">Bobot (wᵢ)</th>
                 <th className="px-4 py-2.5 text-right font-medium">wᵢ²</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-black/[0.04]">
+            <tbody className="divide-y divide-line">
               {rows.map((r) => (
                 <tr key={r.coingeckoId || r.symbol}>
-                  <td className="px-4 py-2.5 font-medium text-[#1d1d1f]">
+                  <td className="px-4 py-2.5 font-medium text-ink">
                     {r.symbol}
                   </td>
-                  <td className="px-4 py-2.5 text-right text-zinc-600">
+                  <td className="px-4 py-2.5 text-right font-mono text-ink/70">
                     {formatPercent(r.weight)}
                   </td>
-                  <td className="px-4 py-2.5 text-right font-mono text-zinc-600">
+                  <td className="px-4 py-2.5 text-right font-mono text-ink/70">
                     {formatNumber(r.contribution, 4)}
                   </td>
                 </tr>
               ))}
             </tbody>
             <tfoot>
-              <tr className="border-t-2 border-black/10 bg-[#f5f5f7]">
-                <td className="px-4 py-3 font-semibold text-[#1d1d1f]" colSpan={2}>
+              <tr className="border-t-2 border-line bg-surface-2">
+                <td className="px-4 py-3 font-semibold text-ink" colSpan={2}>
                   Total (HHI)
                 </td>
-                <td className="px-4 py-3 text-right font-mono font-semibold text-[#06c]">
+                <td className="px-4 py-3 text-right font-mono font-semibold text-accent">
                   {formatNumber(hhi, 4)}
                 </td>
               </tr>

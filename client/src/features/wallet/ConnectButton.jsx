@@ -32,8 +32,9 @@ export default function ConnectButton({ onDisconnect }) {
       whileTap={{ scale: 0.98 }}
       onClick={handleClick}
       disabled={connecting}
-      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#ab9ff2] px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#ab9ff2]/25 transition-colors hover:bg-[#9d8df0] disabled:cursor-not-allowed disabled:opacity-50"
+      className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl border border-line bg-surface-2 px-4 py-3 text-sm font-medium text-ink transition-colors disabled:cursor-not-allowed disabled:opacity-50 hover:border-[#ab9ff2]/50"
     >
+      <span className="h-2 w-2 rounded-full bg-[#ab9ff2]" />
       {label}
     </motion.button>
   );

@@ -49,19 +49,19 @@ function MetricCard({ label, value, sub, badge, bar }) {
   return (
     <motion.div
       variants={cardVariant}
-      className="min-w-0 rounded-3xl border border-black/5 bg-white p-5 shadow-sm transition-shadow duration-300 hover:shadow-[0_20px_40px_-20px_rgba(0,0,0,0.18)]"
+      className="min-w-0 rounded-2xl border border-line bg-surface p-5 transition-colors duration-300 hover:border-ink/20"
     >
-      <div className="text-xs font-medium uppercase tracking-wide text-zinc-500">
+      <div className="font-mono text-[11px] uppercase tracking-wider text-dim">
         {label}
       </div>
       {/* break-words biar konten panjang (tanggal) wrap, gak nembus card */}
-      <div className="mt-1.5 break-words text-2xl font-semibold tracking-tight text-[#1d1d1f]">
+      <div className="mt-2 break-words font-mono text-2xl font-medium tracking-tight text-ink">
         {value}
       </div>
       {bar}
       <div className="mt-2.5 flex items-center gap-2">
         {badge}
-        {sub && <span className="text-xs text-zinc-500">{sub}</span>}
+        {sub && <span className="text-xs text-muted">{sub}</span>}
       </div>
     </motion.div>
   );
@@ -72,7 +72,7 @@ function MetricCard({ label, value, sub, badge, bar }) {
 function GradientBar({ fraction }) {
   const pct = Math.max(0, Math.min(1, fraction)) * 100;
   return (
-    <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-zinc-100">
+    <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-surface-2">
       <motion.div
         initial={{ width: 0 }}
         animate={{ width: `${pct}%` }}
@@ -107,7 +107,7 @@ export default function ScanSummary({ scan }) {
         value={
           <>
             {formatNumber(s.overallRiskScore, 2)}
-            <span className="ml-1 text-sm font-normal text-zinc-400">/ 12</span>
+            <span className="ml-1 text-sm font-normal text-dim">/ 12</span>
           </>
         }
         badge={<RiskBadge level={s.overallRiskLevel} />}
@@ -121,7 +121,8 @@ export default function ScanSummary({ scan }) {
       />
       <MetricCard
         label="Scanned At"
-        value={formatDate(s.scannedAt)}
+        // Tanggal lebih panjang dari angka lain, jadi font-nya dikecilin biar gak 3 baris
+        value={<span className="text-lg">{formatDate(s.scannedAt)}</span>}
         sub="Last scan timestamp"
       />
     </motion.div>

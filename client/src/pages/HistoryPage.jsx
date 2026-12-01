@@ -44,10 +44,10 @@ export default function HistoryPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-[#1d1d1f]">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink">
           Riwayat Assessment
         </h1>
-        <p className="mt-1 text-sm text-zinc-500">
+        <p className="mt-1 text-sm text-muted">
           Setiap scan tersimpan — buka kembali untuk membandingkan dari waktu ke
           waktu.
         </p>
@@ -68,8 +68,8 @@ export default function HistoryPage() {
                 onClick={() => setFilter(f.key)}
                 className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
                   filter === f.key
-                    ? 'bg-[#1d1d1f] text-white'
-                    : 'border border-black/10 bg-white text-zinc-600 hover:bg-[#f5f5f7]'
+                    ? 'bg-ink text-bg'
+                    : 'border border-line bg-surface text-ink/70 hover:bg-surface-2'
                 }`}
               >
                 {f.label}

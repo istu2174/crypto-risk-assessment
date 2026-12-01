@@ -35,30 +35,30 @@ const SCORE_BANDS = OVERALL_LEVELS.map((lvl, i) => {
 /** Kartu tabel ambang batas untuk satu variabel risiko. */
 function VariableCard({ rule }) {
   return (
-    <div className="rounded-3xl border border-black/5 bg-white p-6">
-      <h3 className="text-base font-semibold text-[#1d1d1f]">{rule.title}</h3>
-      <p className="mt-1 text-sm text-zinc-500">{rule.note}</p>
+    <div className="rounded-2xl border border-line bg-surface p-6">
+      <h3 className="text-base font-semibold text-ink">{rule.title}</h3>
+      <p className="mt-1 text-sm text-muted">{rule.note}</p>
 
-      <div className="mt-4 overflow-hidden rounded-2xl border border-black/[0.06]">
+      <div className="mt-4 overflow-hidden rounded-2xl border border-line">
         <table className="w-full text-sm">
-          <thead className="bg-[#f5f5f7] text-xs uppercase tracking-wide text-zinc-500">
+          <thead className="bg-surface-2 text-xs uppercase tracking-wide text-muted">
             <tr>
               <th className="px-4 py-2.5 text-left font-medium">Rentang</th>
               <th className="px-4 py-2.5 text-center font-medium">Poin</th>
               <th className="px-4 py-2.5 text-left font-medium">Kategori</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-black/[0.06]">
+          <tbody className="divide-y divide-line">
             {rule.tiers.map((t) => (
               <tr
                 key={t.label}
-                className="transition-colors hover:bg-[#f5f5f7]/60"
+                className="transition-colors hover:bg-surface-2/60"
               >
-                <td className="px-4 py-2.5 text-zinc-700">{t.range}</td>
-                <td className="px-4 py-2.5 text-center font-mono font-semibold text-[#06c]">
+                <td className="px-4 py-2.5 text-ink/80">{t.range}</td>
+                <td className="px-4 py-2.5 text-center font-mono font-semibold text-accent">
                   {t.points}
                 </td>
-                <td className="px-4 py-2.5 text-zinc-500">{t.label}</td>
+                <td className="px-4 py-2.5 text-muted">{t.label}</td>
               </tr>
             ))}
           </tbody>
@@ -73,30 +73,30 @@ export default function MethodologyPage() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-[#1d1d1f]">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink">
           Metodologi
         </h1>
-        <p className="mt-1 text-sm text-zinc-500">
+        <p className="mt-1 text-sm text-muted">
           Cara sistem menilai risiko portofolio — transparan, bisa dijelaskan,
           dan konsisten dengan perhitungan di setiap scan.
         </p>
       </div>
 
       {/* Pengantar metode */}
-      <div className="rounded-3xl border border-black/5 bg-white p-6">
-        <h2 className="text-sm font-semibold text-[#1d1d1f]">
+      <div className="rounded-2xl border border-line bg-surface p-6">
+        <h2 className="text-sm font-semibold text-ink">
           Rule-Based Classification
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-zinc-600">
+        <p className="mt-2 text-sm leading-relaxed text-ink/70">
           Setiap aset dinilai pada{' '}
-          <span className="font-semibold text-[#1d1d1f]">empat variabel</span>{' '}
+          <span className="font-semibold text-ink">empat variabel</span>{' '}
           risiko. Tiap variabel memberi{' '}
-          <span className="font-semibold text-[#1d1d1f]">0–3 poin</span>{' '}
+          <span className="font-semibold text-ink">0–3 poin</span>{' '}
           tergantung kategorinya, sehingga skor satu aset berkisar{' '}
-          <span className="font-mono text-[#06c]">0–{MAX_SCORE}</span>. Total
+          <span className="font-mono text-accent">0–{MAX_SCORE}</span>. Total
           skor lalu dipetakan ke tingkat risiko Low / Medium / High. Pendekatan
           ini sengaja dipilih agar hasilnya{' '}
-          <span className="font-semibold text-[#1d1d1f]">
+          <span className="font-semibold text-ink">
             bisa dipertanggungjawabkan
           </span>{' '}
           — bukan kotak hitam seperti model machine learning.
@@ -106,16 +106,16 @@ export default function MethodologyPage() {
           {VARIABLE_ORDER.map((key, i) => (
             <div
               key={key}
-              className="flex items-center gap-3 rounded-2xl bg-[#f5f5f7] px-4 py-3"
+              className="flex items-center gap-3 rounded-2xl bg-surface-2 px-4 py-3"
             >
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white text-xs font-semibold text-[#06c]">
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-surface text-xs font-semibold text-accent">
                 {i + 1}
               </span>
               <div>
-                <div className="text-sm font-medium text-[#1d1d1f]">
+                <div className="text-sm font-medium text-ink">
                   {RISK_RULES[key].title}
                 </div>
-                <div className="text-xs text-zinc-500">
+                <div className="text-xs text-muted">
                   {RISK_RULES[key].note}
                 </div>
               </div>
@@ -125,13 +125,13 @@ export default function MethodologyPage() {
       </div>
 
       {/* Skema skoring → level */}
-      <div className="rounded-3xl border border-black/5 bg-white p-6">
-        <h2 className="text-sm font-semibold text-[#1d1d1f]">
+      <div className="rounded-2xl border border-line bg-surface p-6">
+        <h2 className="text-sm font-semibold text-ink">
           Dari Skor ke Tingkat Risiko
         </h2>
-        <p className="mt-1 text-sm text-zinc-500">
+        <p className="mt-1 text-sm text-muted">
           Total maksimal{' '}
-          <span className="font-semibold text-[#1d1d1f]">{MAX_SCORE} poin</span>{' '}
+          <span className="font-semibold text-ink">{MAX_SCORE} poin</span>{' '}
           ({VARIABLE_ORDER.length} variabel × 3). Skor akhir menentukan tingkat
           risiko aset.
         </p>
@@ -140,13 +140,13 @@ export default function MethodologyPage() {
           {SCORE_BANDS.map((b) => (
             <div
               key={b.level}
-              className="flex items-center justify-between rounded-2xl border border-black/5 bg-[#f5f5f7] px-5 py-3.5"
+              className="flex items-center justify-between rounded-2xl border border-line bg-surface-2 px-5 py-3.5"
             >
               <div className="flex items-center gap-2">
                 <span className={`h-2.5 w-2.5 rounded-full ${b.dot}`} />
                 <span className={`font-semibold ${b.color}`}>{b.level}</span>
               </div>
-              <span className="font-mono text-xs text-zinc-500">{b.range}</span>
+              <span className="font-mono text-xs text-muted">{b.range}</span>
             </div>
           ))}
         </div>
@@ -154,10 +154,10 @@ export default function MethodologyPage() {
 
       {/* Tabel ambang batas per variabel */}
       <div>
-        <h2 className="text-sm font-semibold text-[#1d1d1f]">
+        <h2 className="text-sm font-semibold text-ink">
           Ambang Batas per Variabel
         </h2>
-        <p className="mt-1 text-sm text-zinc-500">
+        <p className="mt-1 text-sm text-muted">
           Nilai mentah tiap aset dicocokkan ke rentang berikut untuk menentukan
           poinnya.
         </p>
@@ -171,16 +171,16 @@ export default function MethodologyPage() {
       {/* HHI + Volatilitas */}
       <div className="grid gap-5 md:grid-cols-2">
         {/* HHI */}
-        <div className="rounded-3xl border border-black/5 bg-white p-6">
-          <h2 className="text-base font-semibold text-[#1d1d1f]">
+        <div className="rounded-2xl border border-line bg-surface p-6">
+          <h2 className="text-base font-semibold text-ink">
             Konsentrasi Portofolio (HHI)
           </h2>
-          <p className="mt-2 text-sm text-zinc-500">
+          <p className="mt-2 text-sm text-muted">
             Mengukur seberapa menumpuk portofolio memakai Herfindahl-Hirschman
             Index. Bobot tiap aset dikuadratkan lalu dijumlahkan.
           </p>
-          <div className="mt-4 rounded-2xl bg-[#f5f5f7] px-5 py-4 text-center">
-            <code className="text-[#06c]">HHI = Σ (wᵢ)² , wᵢ = nilaiᵢ / total</code>
+          <div className="mt-4 rounded-2xl bg-surface-2 px-5 py-4 text-center">
+            <code className="text-accent">HHI = Σ (wᵢ)² , wᵢ = nilaiᵢ / total</code>
           </div>
           <ul className="mt-4 space-y-2 text-sm">
             {HHI_LEVELS.slice()
@@ -188,32 +188,32 @@ export default function MethodologyPage() {
               .map((l) => (
                 <li key={l.label} className="flex justify-between">
                   <span className={`font-medium ${l.color}`}>{l.label}</span>
-                  <span className="font-mono text-zinc-500">{l.range}</span>
+                  <span className="font-mono text-muted">{l.range}</span>
                 </li>
               ))}
           </ul>
         </div>
 
         {/* Volatilitas */}
-        <div className="rounded-3xl border border-black/5 bg-white p-6">
-          <h2 className="text-base font-semibold text-[#1d1d1f]">
+        <div className="rounded-2xl border border-line bg-surface p-6">
+          <h2 className="text-base font-semibold text-ink">
             Perhitungan Volatilitas
           </h2>
-          <p className="mt-2 text-sm text-zinc-500">
+          <p className="mt-2 text-sm text-muted">
             Standar deviasi (populasi) dari return harian selama 30 hari
             terakhir.
           </p>
-          <ol className="mt-4 space-y-2.5 text-sm text-zinc-700">
+          <ol className="mt-4 space-y-2.5 text-sm text-ink/80">
             <li>
-              <span className="font-mono text-[#06c]">1.</span> Return harian:{' '}
+              <span className="font-mono text-accent">1.</span> Return harian:{' '}
               <span className="font-mono">rₜ = (Pₜ − Pₜ₋₁) / Pₜ₋₁</span>
             </li>
             <li>
-              <span className="font-mono text-[#06c]">2.</span> Hitung rata-rata
+              <span className="font-mono text-accent">2.</span> Hitung rata-rata
               &amp; variansi populasi dari deret return.
             </li>
             <li>
-              <span className="font-mono text-[#06c]">3.</span> Volatilitas ={' '}
+              <span className="font-mono text-accent">3.</span> Volatilitas ={' '}
               <span className="font-mono">√variansi</span>.
             </li>
           </ol>

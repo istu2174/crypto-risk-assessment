@@ -12,7 +12,7 @@ import EmptyState from '../../components/common/EmptyState.jsx';
  * Props:
  *   assets: array assetSnapshots (getScanDetail) atau classifiedAssets (triggerScan)
  */
-const TH = 'px-4 py-3 text-xs font-semibold uppercase tracking-wide text-zinc-500';
+const TH = 'px-4 py-3 font-mono text-[11px] font-normal uppercase tracking-wider text-dim';
 
 export default function AssetTable({ assets }) {
   const navigate = useNavigate();
@@ -22,11 +22,11 @@ export default function AssetTable({ assets }) {
   }
 
   return (
-    <div className="overflow-x-auto rounded-3xl border border-black/5 bg-white">
+    <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
       {/* min-w-[800px]: 8 kolom butuh ruang; kalau viewport sempit → scroll
           horizontal (bukan kolom saling himpit / kepotong). */}
-      <table className="w-full min-w-[800px] divide-y divide-black/[0.06]">
-        <thead className="bg-[#f5f5f7]">
+      <table className="w-full min-w-[800px] divide-y divide-line">
+        <thead className="bg-surface-2">
           <tr>
             <th className={`${TH} text-left`}>Aset</th>
             <th className={`${TH} text-center`}>Chain</th>
@@ -38,12 +38,12 @@ export default function AssetTable({ assets }) {
             <th className={`${TH} text-center`}>Risk</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-black/[0.04]">
+        <tbody className="divide-y divide-line">
           {assets.map((a) => (
             <tr
               key={a.id || a.coingeckoId}
               onClick={() => a.coingeckoId && navigate(`/coin/${a.coingeckoId}`)}
-              className="cursor-pointer transition-colors hover:bg-[#f5f5f7]"
+              className="cursor-pointer transition-colors hover:bg-surface-2"
             >
               <td className="px-4 py-3">
                 <div className="flex items-center gap-3">
@@ -51,29 +51,29 @@ export default function AssetTable({ assets }) {
                     <img src={a.image} alt="" className="h-7 w-7 rounded-full" />
                   )}
                   <div>
-                    <div className="text-sm font-semibold text-[#1d1d1f]">
+                    <div className="text-sm font-semibold text-ink">
                       {a.symbol}
                     </div>
-                    <div className="text-xs text-zinc-500">{a.name}</div>
+                    <div className="text-xs text-muted">{a.name}</div>
                   </div>
                 </div>
               </td>
               <td className="px-4 py-3 text-center">
                 <ChainIcon chain={a.chainType} size="sm" />
               </td>
-              <td className="px-4 py-3 text-right text-sm font-medium text-[#1d1d1f]">
+              <td className="px-4 py-3 text-right text-sm font-medium text-ink">
                 <ValueDisplay value={a.valueUsd} type="currency" />
               </td>
-              <td className="px-4 py-3 text-right text-sm text-zinc-600">
+              <td className="px-4 py-3 text-right text-sm text-ink/70">
                 <ValueDisplay value={a.marketCap} type="compact" />
               </td>
-              <td className="px-4 py-3 text-right text-sm text-zinc-600">
+              <td className="px-4 py-3 text-right text-sm text-ink/70">
                 <ValueDisplay value={a.volume24h} type="compact" />
               </td>
-              <td className="px-4 py-3 text-right text-sm text-zinc-600">
+              <td className="px-4 py-3 text-right text-sm text-ink/70">
                 <ValueDisplay value={a.volatility ?? a.volatility30d} type="percent" />
               </td>
-              <td className="px-4 py-3 text-right text-sm text-zinc-600">
+              <td className="px-4 py-3 text-right text-sm text-ink/70">
                 <ValueDisplay value={a.liquidityRatio} type="percent" />
               </td>
               <td className="px-4 py-3 text-center">

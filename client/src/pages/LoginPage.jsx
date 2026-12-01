@@ -45,28 +45,24 @@ export default function LoginPage() {
 
   return (
     <div className="relative overflow-hidden">
-      {/* Latar: dot grid + aurora (sama kayak hero halaman publik lain) */}
-      <div aria-hidden className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-dots" />
-        <div className="animate-aurora-1 absolute -top-20 left-1/2 h-[360px] w-[360px] -translate-x-[95%] rounded-full bg-[#ab9ff2]/20 blur-3xl" />
-        <div className="animate-aurora-2 absolute top-24 left-1/2 h-[320px] w-[320px] translate-x-[30%] rounded-full bg-[#f6851b]/10 blur-3xl" />
-      </div>
+      {/* Latar: kisi tipis (sama kayak hero halaman publik lain) */}
+      <div aria-hidden className="absolute inset-0 z-0 bg-grid" />
 
       <div className="relative z-10 mx-auto flex max-w-md flex-col items-center px-4 py-24 sm:py-28">
         <div className="w-full text-center">
-          <h1 className="text-4xl font-semibold tracking-[-0.02em] text-[#1d1d1f]">
+          <h1 className="text-4xl font-semibold tracking-[-0.02em] text-ink">
             <StaggerWords text="Masuk ke" delay={0.05} />{' '}
             <StaggerWords
               text="CryptoRisk"
               delay={0.25}
-              wordClassName="bg-gradient-to-r from-[#06c] to-[#5ac8fa] bg-clip-text text-transparent"
+              wordClassName="text-muted"
             />
           </h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.45, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-3 text-lg text-zinc-500"
+            className="mt-3 text-lg text-muted"
           >
             Hubungkan wallet untuk mulai menilai risiko portofolio.
           </motion.p>
@@ -77,7 +73,7 @@ export default function LoginPage() {
           initial={{ opacity: 0, y: 36, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ delay: 0.3, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-10 w-full space-y-4 rounded-[28px] border border-black/5 bg-white/90 p-7 shadow-[0_30px_60px_-24px_rgba(0,0,0,0.25)] backdrop-blur-xl"
+          className="mt-10 w-full space-y-4 rounded-2xl border border-line bg-surface/90 p-6 shadow-2xl shadow-black/50 backdrop-blur-xl"
         >
           {/* Jalur 1: Solana (Phantom) */}
           <ConnectButton />
@@ -88,9 +84,9 @@ export default function LoginPage() {
               whileTap={{ scale: 0.98 }}
               onClick={handleSignIn}
               disabled={isLoading}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#5345a5] px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#5345a5]/25 transition-colors hover:bg-[#6554c0] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3 text-sm font-medium text-accent-ink transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {isLoading && <Spinner size="sm" className="text-white" />}
+              {isLoading && <Spinner size="sm" className="text-accent-ink" />}
               {isLoading ? 'Verifying signature...' : 'Sign In with Solana'}
             </motion.button>
           )}
@@ -99,9 +95,9 @@ export default function LoginPage() {
 
           {/* Divider */}
           <div className="flex items-center gap-3 py-1">
-            <span className="h-px flex-1 bg-black/[0.08]" />
-            <span className="text-xs text-zinc-400">atau</span>
-            <span className="h-px flex-1 bg-black/[0.08]" />
+            <span className="h-px flex-1 bg-line" />
+            <span className="text-xs text-dim">atau</span>
+            <span className="h-px flex-1 bg-line" />
           </div>
 
           {/* Jalur 2: Ethereum (MetaMask) */}
@@ -110,9 +106,9 @@ export default function LoginPage() {
             whileTap={{ scale: 0.98 }}
             onClick={handleSignInMetaMask}
             disabled={mmLoading}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#f6851b] px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#f6851b]/25 transition-colors hover:bg-[#e2761b] disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl border border-line bg-surface-2 px-4 py-3 text-sm font-medium text-ink transition-colors disabled:cursor-not-allowed disabled:opacity-50 hover:border-[#f6851b]/50"
           >
-            {mmLoading && <Spinner size="sm" className="text-white" />}
+            {mmLoading ? <Spinner size="sm" className="text-ink" /> : <span className="h-2 w-2 rounded-full bg-[#f6851b]" />}
             {mmLoading ? 'Verifying signature...' : 'Sign In with MetaMask'}
           </motion.button>
 
@@ -123,7 +119,7 @@ export default function LoginPage() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.7, duration: 0.6 }}
-          className="mt-6 text-center text-xs text-zinc-400"
+          className="mt-6 text-center text-xs text-dim"
         >
           Login pakai Phantom (Solana) atau MetaMask (Ethereum). Tiap wallet =
           akun terpisah.

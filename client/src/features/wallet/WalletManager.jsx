@@ -43,34 +43,34 @@ function WalletRow({
     <div
       className={`flex cursor-pointer items-center gap-2 rounded-2xl border px-3.5 py-2.5 transition-all duration-200 ${
         active
-          ? 'border-[#06c]/40 bg-[#06c]/[0.06] shadow-[0_8px_20px_-12px_rgba(0,102,204,0.4)]'
-          : 'border-black/[0.07] hover:border-black/15 hover:bg-[#f5f5f7]'
+          ? 'border-accent/40 bg-accent/[0.06]'
+          : 'border-line hover:border-line hover:bg-surface-2'
       }`}
       onClick={onSelect}
     >
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
-          <span className="truncate text-sm font-medium text-[#1d1d1f]">
+          <span className="truncate text-sm font-medium text-ink">
             {label || shortenAddress(address, 6)}
           </span>
           {chain && (
-            <span className="shrink-0 rounded-full bg-[#f5f5f7] px-1.5 py-0.5 text-[10px] font-medium text-zinc-600">
+            <span className="shrink-0 rounded-full bg-surface-2 px-1.5 py-0.5 text-[10px] font-medium text-ink/70">
               {chain}
             </span>
           )}
-          <span className="shrink-0 text-[10px] uppercase tracking-wide text-zinc-400">
+          <span className="shrink-0 text-[10px] uppercase tracking-wide text-dim">
             {badge}
           </span>
         </div>
         {label && (
-          <span className="font-mono text-xs text-zinc-500">
+          <span className="font-mono text-xs text-muted">
             {shortenAddress(address, 6)}
           </span>
         )}
       </div>
 
       {active && (
-        <span className="shrink-0 text-xs font-semibold text-[#06c]">aktif</span>
+        <span className="shrink-0 text-xs font-semibold text-accent">aktif</span>
       )}
 
       {/* Alur hapus: tombol × → konfirmasi inline (Hapus / Batal) */}
@@ -79,7 +79,7 @@ function WalletRow({
           onClick={stop(onRequestDelete)}
           disabled={submitting}
           title="Hapus dari daftar pantau"
-          className="shrink-0 text-lg leading-none text-zinc-400 transition-colors hover:text-rose-600 disabled:opacity-40"
+          className="shrink-0 text-lg leading-none text-dim transition-colors hover:text-rose-300 disabled:opacity-40"
         >
           &times;
         </button>
@@ -89,13 +89,13 @@ function WalletRow({
           <button
             onClick={stop(onConfirmDelete)}
             disabled={submitting}
-            className="text-xs font-semibold text-rose-600 transition-colors hover:text-rose-700 disabled:opacity-40"
+            className="text-xs font-semibold text-rose-300 transition-colors hover:text-rose-300 disabled:opacity-40"
           >
             Hapus
           </button>
           <button
             onClick={stop(onCancelDelete)}
-            className="text-xs text-zinc-400 transition-colors hover:text-zinc-600"
+            className="text-xs text-dim transition-colors hover:text-ink/70"
           >
             Batal
           </button>
@@ -142,8 +142,8 @@ export default function WalletManager({
   };
 
   return (
-    <div className="space-y-3 rounded-3xl border border-black/5 bg-white p-5 shadow-sm">
-      <h3 className="text-sm font-semibold text-[#1d1d1f]">Wallet Saya</h3>
+    <div className="space-y-3 rounded-2xl border border-line bg-surface p-5">
+      <h3 className="text-sm font-semibold text-ink">Wallet Saya</h3>
 
       <div className="space-y-2">
         {/* Primary wallet — selalu di atas, gak bisa dihapus */}
@@ -181,9 +181,9 @@ export default function WalletManager({
       </div>
 
       {/* Error saat load list (add/remove pakai toast) */}
-      {error && <p className="text-xs text-rose-600">{error.message}</p>}
+      {error && <p className="text-xs text-rose-300">{error.message}</p>}
 
-      <div className="border-t border-black/[0.06] pt-3">
+      <div className="border-t border-line pt-3">
         <AddWalletForm onAdd={handleAdd} submitting={submitting} />
       </div>
     </div>

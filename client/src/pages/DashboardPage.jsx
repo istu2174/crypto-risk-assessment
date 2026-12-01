@@ -115,13 +115,13 @@ export default function DashboardPage() {
       {/* Header + actions */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-[#1d1d1f]">
+          <h1 className="text-2xl font-semibold tracking-tight text-ink">
             Dashboard
           </h1>
-          <p className="mt-1 text-sm text-zinc-500">
+          <p className="mt-1 text-sm text-muted">
             Ringkasan risiko & komposisi portofolio.
             {lastFetchedAt && (
-              <span className="ml-1 text-zinc-400">
+              <span className="ml-1 text-dim">
                 · Data per {formatDate(lastFetchedAt)}
               </span>
             )}
@@ -139,7 +139,7 @@ export default function DashboardPage() {
               aria-haspopup="menu"
               aria-expanded={demoMenuOpen}
               title="Scan portofolio demo (coin asli, komposisi contoh)"
-              className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-[#f5f5f7] disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink/80 transition-colors hover:bg-surface-2 disabled:opacity-50"
             >
               {demoScanning && <Spinner size="sm" />}
               {demoScanning ? 'Scanning…' : 'Demo Scan'}
@@ -159,9 +159,9 @@ export default function DashboardPage() {
             {demoMenuOpen && (
               <div
                 role="menu"
-                className="absolute right-0 z-20 mt-2 w-64 overflow-hidden rounded-2xl border border-black/10 bg-white p-1 shadow-xl shadow-black/5"
+                className="absolute right-0 z-20 mt-2 w-64 overflow-hidden rounded-2xl border border-line bg-surface p-1 shadow-2xl shadow-black/60"
               >
-                <div className="px-3 py-2 text-xs font-medium uppercase tracking-wide text-zinc-400">
+                <div className="px-3 py-2 text-xs font-medium uppercase tracking-wide text-dim">
                   Pilih skenario demo
                 </div>
                 {DEMO_SCENARIOS.map((s) => (
@@ -170,10 +170,10 @@ export default function DashboardPage() {
                     role="menuitem"
                     onClick={() => handleDemo(s.key)}
                     disabled={scanning || demoScanning}
-                    className="flex w-full flex-col items-start rounded-xl px-3 py-2 text-left transition-colors hover:bg-[#f5f5f7] disabled:opacity-50"
+                    className="flex w-full flex-col items-start rounded-xl px-3 py-2 text-left transition-colors hover:bg-surface-2 disabled:opacity-50"
                   >
-                    <span className="text-sm font-medium text-[#1d1d1f]">{s.label}</span>
-                    <span className="text-xs text-zinc-500">{s.hint}</span>
+                    <span className="text-sm font-medium text-ink">{s.label}</span>
+                    <span className="text-xs text-muted">{s.hint}</span>
                   </button>
                 ))}
               </div>
@@ -185,9 +185,9 @@ export default function DashboardPage() {
             transition={{ type: 'spring', stiffness: 400, damping: 17 }}
             onClick={handleScan}
             disabled={scanning || demoScanning || !activeAddress}
-            className="inline-flex items-center gap-2 rounded-full bg-[#06c] px-4 py-2 text-sm font-medium text-white shadow-lg shadow-[#06c]/20 transition-colors hover:bg-[#0077ed] disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-ink transition-colors hover:bg-accent-hover disabled:opacity-50"
           >
-            {scanning && <Spinner size="sm" className="text-white" />}
+            {scanning && <Spinner size="sm" className="text-accent-ink" />}
             {scanning ? 'Scanning…' : 'Scan Now'}
           </motion.button>
         </div>
@@ -223,8 +223,8 @@ export default function DashboardPage() {
                       onClick={() => setChainFilter(c.key)}
                       className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
                         chainFilter === c.key
-                          ? 'bg-[#1d1d1f] text-white'
-                          : 'border border-black/10 bg-white text-zinc-600 hover:bg-[#f5f5f7]'
+                          ? 'bg-ink text-bg'
+                          : 'border border-line bg-surface text-ink/70 hover:bg-surface-2'
                       }`}
                     >
                       {c.label}
@@ -235,12 +235,12 @@ export default function DashboardPage() {
 
               <div>
                 <div className="mb-2 flex items-center justify-between">
-                  <h2 className="text-sm font-semibold text-[#1d1d1f]">
+                  <h2 className="text-sm font-semibold text-ink">
                     Daftar Aset & Risk Level
                   </h2>
                   <button
                     onClick={() => selectedScan && loadScanDetail(selectedScan.id)}
-                    className="text-xs font-medium text-[#06c] hover:underline"
+                    className="text-xs font-medium text-accent hover:underline"
                   >
                     Muat ulang
                   </button>

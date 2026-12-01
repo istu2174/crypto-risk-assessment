@@ -29,14 +29,14 @@ function walletLabel(scannedAddress, primaryWallet) {
 export default function ScanHistoryList({ scans, activeScanId, onSelect, primaryWallet }) {
   if (!scans || scans.length === 0) {
     return (
-      <div className="py-6 text-center text-sm text-zinc-500">
+      <div className="py-6 text-center text-sm text-muted">
         Belum ada riwayat scan. Trigger scan pertama lo di atas.
       </div>
     );
   }
 
   return (
-    <ul className="overflow-hidden rounded-3xl border border-black/5 bg-white divide-y divide-black/[0.04]">
+    <ul className="overflow-hidden rounded-2xl border border-line bg-surface divide-y divide-line">
       {scans.map((s) => {
         const isActive = s.id === activeScanId;
         return (
@@ -44,17 +44,17 @@ export default function ScanHistoryList({ scans, activeScanId, onSelect, primary
             <button
               onClick={() => onSelect?.(s.id)}
               className={`flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors ${
-                isActive ? 'bg-[#06c]/[0.06]' : 'hover:bg-[#f5f5f7]'
+                isActive ? 'bg-accent/[0.06]' : 'hover:bg-surface-2'
               }`}
             >
               <div className="min-w-0">
-                <div className="truncate font-mono text-sm font-medium text-[#1d1d1f]">
+                <div className="truncate font-mono text-sm font-medium text-ink">
                   {walletLabel(s.scannedAddress, primaryWallet)}
                 </div>
-                <div className="text-xs text-zinc-500">
+                <div className="text-xs text-muted">
                   {formatDate(s.scannedAt)}
                 </div>
-                <div className="text-xs text-zinc-500">
+                <div className="text-xs text-muted">
                   {formatUsd(s.totalValueUsd)} · {s.assetCount} asset{s.assetCount === 1 ? '' : 's'}
                 </div>
               </div>

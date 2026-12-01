@@ -8,9 +8,9 @@
  *   size  : 'sm' | 'md'
  */
 const META = {
-  SOL: { label: 'SOL', bg: 'bg-violet-100', text: 'text-violet-700' },
-  ETH: { label: 'ETH', bg: 'bg-indigo-100', text: 'text-indigo-700' },
-  BTC: { label: 'BTC', bg: 'bg-amber-100', text: 'text-amber-700' },
+  SOL: { label: 'SOL', bg: 'bg-teal-400/10', text: 'text-teal-300' },
+  ETH: { label: 'ETH', bg: 'bg-sky-400/10', text: 'text-sky-300' },
+  BTC: { label: 'BTC', bg: 'bg-amber-400/10', text: 'text-amber-300' },
 };
 
 function normalize(chain) {
@@ -29,7 +29,7 @@ export default function ChainIcon({ chain, size = 'md', className = '' }) {
   if (!meta) {
     return (
       <span
-        className={`inline-flex items-center justify-center rounded-full bg-zinc-100 font-semibold text-zinc-500 ${box} ${className}`}
+        className={`inline-flex items-center justify-center rounded-full bg-surface-2 font-semibold text-muted ${box} ${className}`}
       >
         {String(chain || '?').slice(0, 3).toUpperCase()}
       </span>

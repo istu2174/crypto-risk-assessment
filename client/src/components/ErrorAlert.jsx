@@ -10,20 +10,20 @@ export default function ErrorAlert({ error, onDismiss, className = '' }) {
 
   return (
     <div
-      className={`rounded-md bg-rose-50 border border-rose-200 p-4 ${className}`}
+      className={`rounded-md bg-rose-400/10 border border-rose-400/25 p-4 ${className}`}
       role="alert"
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-sm font-medium text-rose-800">
+          <h3 className="text-sm font-medium text-rose-300">
             {code ? `Error: ${code}` : 'Error'}
           </h3>
-          <p className="text-sm text-rose-700 mt-1">{message}</p>
+          <p className="text-sm text-rose-300 mt-1">{message}</p>
         </div>
         {onDismiss && (
           <button
             onClick={onDismiss}
-            className="text-rose-500 hover:text-rose-700 text-sm font-medium"
+            className="text-rose-400 hover:text-rose-300 text-sm font-medium"
           >
             Tutup
           </button>

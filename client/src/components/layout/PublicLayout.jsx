@@ -4,14 +4,14 @@ import AnimatedOutlet from '../motion/AnimatedOutlet.jsx';
 
 /**
  * PublicLayout — shell buat halaman publik (Home, About, Login).
- * Tema terang ala Apple: background gradasi global (putih→abu terang,
- * didefinisikan di index.css), teks near-black (#1d1d1f).
+ * Tema gelap: latar near-black dari token --color-bg
+ * (didefinisikan di index.css), teks terang (token ink).
  * Navbar (sticky translucent) + konten (AnimatedOutlet, ada transisi
  * fade+blur tiap pindah halaman) + Footer.
  */
 export default function PublicLayout() {
   return (
-    <div className="flex min-h-screen flex-col bg-transparent text-[#1d1d1f] antialiased">
+    <div className="flex min-h-screen flex-col bg-transparent text-ink antialiased">
       <Navbar />
       <main className="flex-1">
         <AnimatedOutlet />

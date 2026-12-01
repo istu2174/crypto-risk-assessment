@@ -62,16 +62,16 @@ export const VARIABLE_ORDER = ['marketCap', 'volume24h', 'volatility', 'liquidit
 
 // Pemetaan skor total → level (mirror determineRiskLevel)
 export const OVERALL_LEVELS = [
-  { level: 'High', min: 9, color: 'text-rose-600', dot: 'bg-rose-500' },
-  { level: 'Medium', min: 5, color: 'text-amber-600', dot: 'bg-amber-500' },
-  { level: 'Low', min: 0, color: 'text-emerald-600', dot: 'bg-emerald-500' },
+  { level: 'High', min: 9, color: 'text-rose-300', dot: 'bg-rose-500' },
+  { level: 'Medium', min: 5, color: 'text-amber-300', dot: 'bg-amber-500' },
+  { level: 'Low', min: 0, color: 'text-emerald-300', dot: 'bg-emerald-500' },
 ];
 
 // Interpretasi HHI (mirror interpretHHI)
 export const HHI_LEVELS = [
-  { label: 'Terkonsentrasi', level: 'High', min: 0.25, range: 'HHI ≥ 0.25', color: 'text-rose-600' },
-  { label: 'Moderat', level: 'Medium', min: 0.15, range: '0.15 – 0.25', color: 'text-amber-600' },
-  { label: 'Terdiversifikasi', level: 'Low', min: 0, range: 'HHI < 0.15', color: 'text-emerald-600' },
+  { label: 'Terkonsentrasi', level: 'High', min: 0.25, range: 'HHI ≥ 0.25', color: 'text-rose-300' },
+  { label: 'Moderat', level: 'Medium', min: 0.15, range: '0.15 – 0.25', color: 'text-amber-300' },
+  { label: 'Terdiversifikasi', level: 'Low', min: 0, range: 'HHI < 0.15', color: 'text-emerald-300' },
 ];
 
 /**

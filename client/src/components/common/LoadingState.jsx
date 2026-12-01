@@ -9,9 +9,9 @@ import Spinner from '../Spinner.jsx';
  */
 export default function LoadingState({ message = 'Memuat data…' }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 rounded-3xl border border-black/5 bg-white py-16">
+    <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-line bg-surface py-16">
       <Spinner size="lg" />
-      <p className="text-sm text-zinc-500">{message}</p>
+      <p className="text-sm text-muted">{message}</p>
     </div>
   );
 }

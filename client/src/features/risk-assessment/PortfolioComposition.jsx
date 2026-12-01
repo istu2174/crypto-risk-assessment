@@ -8,16 +8,16 @@ import { formatUsd, formatPercent } from '../../utils/formatters.js';
  *   assets: array { symbol, valueUsd, weight, riskLevel }
  */
 
-// Warna pie — dimulai dari biru brand biar nyambung sama tema app
+// Warna pie — dimulai dari aksen lime, lalu warna yang tetap kebaca di latar gelap
 const COLORS = [
-  '#0a84ff', // biru brand
-  '#10b981', // emerald-500
-  '#f59e0b', // amber-500
-  '#ec4899', // pink-500
-  '#06b6d4', // cyan-500
-  '#8b5cf6', // violet-500
-  '#f43f5e', // rose-500
-  '#84cc16', // lime-500
+  '#c6f36b', // aksen lime
+  '#5eead4', // teal-300
+  '#7dd3fc', // sky-300
+  '#fcd34d', // amber-300
+  '#f9a8d4', // pink-300
+  '#fdba74', // orange-300
+  '#a1a1aa', // zinc-400
+  '#86efac', // green-300
 ];
 
 // Custom tooltip — bikin display lebih informatif
@@ -25,10 +25,10 @@ function CustomTooltip({ active, payload }) {
   if (!active || !payload?.length) return null;
   const { symbol, valueUsd, weight } = payload[0].payload;
   return (
-    <div className="rounded-xl border border-black/5 bg-white/95 px-3 py-2 text-sm shadow-[0_12px_28px_-12px_rgba(0,0,0,0.25)] backdrop-blur">
-      <p className="font-semibold text-[#1d1d1f]">{symbol}</p>
-      <p className="text-zinc-600">{formatUsd(valueUsd)}</p>
-      <p className="text-zinc-500">{formatPercent(weight)}</p>
+    <div className="rounded-xl border border-line bg-surface-2/95 px-3 py-2 text-sm backdrop-blur">
+      <p className="font-semibold text-ink">{symbol}</p>
+      <p className="text-ink/70">{formatUsd(valueUsd)}</p>
+      <p className="text-muted">{formatPercent(weight)}</p>
     </div>
   );
 }
@@ -36,7 +36,7 @@ function CustomTooltip({ active, payload }) {
 export default function PortfolioComposition({ assets }) {
   if (!assets || assets.length === 0) {
     return (
-      <div className="py-8 text-center text-zinc-500">
+      <div className="py-8 text-center text-muted">
         Belum ada data komposisi.
       </div>
     );
@@ -68,7 +68,7 @@ export default function PortfolioComposition({ assets }) {
             paddingAngle={1}
           >
             {data.map((_, i) => (
-              <Cell key={i} fill={COLORS[i % COLORS.length]} />
+              <Cell key={i} fill={COLORS[i % COLORS.length]} stroke="#111215" strokeWidth={2} />
             ))}
           </Pie>
           <Tooltip content={<CustomTooltip />} />
@@ -76,7 +76,7 @@ export default function PortfolioComposition({ assets }) {
             verticalAlign="bottom"
             height={36}
             iconType="circle"
-            formatter={(value) => <span className="text-xs text-zinc-700">{value}</span>}
+            formatter={(value) => <span className="text-xs text-ink/80">{value}</span>}
           />
         </PieChart>
       </ResponsiveContainer>

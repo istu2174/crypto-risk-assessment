@@ -30,5 +30,5 @@ export default function ValueDisplay({ value, type = 'currency', digits, classNa
       break;
   }
 
-  return <span className={className}>{text}</span>;
+  return <span className={`font-mono tabular ${className}`}>{text}</span>;
 }

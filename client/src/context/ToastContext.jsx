@@ -12,9 +12,9 @@ import { createContext, useContext, useCallback, useState } from 'react';
 const ToastContext = createContext(null);
 
 const VARIANTS = {
-  success: 'bg-emerald-600',
-  error: 'bg-rose-600',
-  info: 'bg-zinc-900',
+  success: 'border-emerald-400/30 text-emerald-200',
+  error: 'border-rose-400/30 text-rose-200',
+  info: 'border-line text-ink',
 };
 
 let nextId = 1;
@@ -46,7 +46,7 @@ export function ToastProvider({ children }) {
           <div
             key={t.id}
             onClick={() => remove(t.id)}
-            className={`${VARIANTS[t.type] || VARIANTS.info} text-white text-sm rounded-md shadow-lg px-4 py-3 cursor-pointer animate-[fadeIn_0.15s_ease-out]`}
+            className={`${VARIANTS[t.type] || VARIANTS.info} border bg-surface-2 text-sm rounded-lg shadow-lg shadow-black/40 px-4 py-3 cursor-pointer animate-[fadeIn_0.15s_ease-out]`}
             role="status"
           >
             {t.message}

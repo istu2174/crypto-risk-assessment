@@ -46,7 +46,7 @@ export default function AddWalletForm({ onAdd, submitting }) {
           setChainType(e.target.value);
           setLocalError('');
         }}
-        className="w-full rounded-xl border border-black/10 bg-white px-3 py-2 text-sm outline-none transition-colors focus:border-[#06c] focus:ring-1 focus:ring-[#06c]"
+        className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm outline-none transition-colors focus:border-accent focus:ring-1 focus:ring-accent"
       >
         {TRACKABLE_CHAINS.map((c) => (
           <option key={c} value={c}>
@@ -59,7 +59,7 @@ export default function AddWalletForm({ onAdd, submitting }) {
         value={address}
         onChange={(e) => setAddress(e.target.value)}
         placeholder={CHAINS[chainType].placeholder}
-        className="w-full rounded-xl border border-black/10 bg-white px-3 py-2 font-mono text-sm outline-none transition-colors placeholder:text-zinc-400 focus:border-[#06c] focus:ring-1 focus:ring-[#06c]"
+        className="w-full rounded-xl border border-line bg-surface px-3 py-2 font-mono text-sm outline-none transition-colors placeholder:text-dim focus:border-accent focus:ring-1 focus:ring-accent"
       />
       <input
         type="text"
@@ -67,15 +67,15 @@ export default function AddWalletForm({ onAdd, submitting }) {
         onChange={(e) => setLabel(e.target.value)}
         placeholder="Label (opsional, mis. Wallet trading)"
         maxLength={50}
-        className="w-full rounded-xl border border-black/10 bg-white px-3 py-2 text-sm outline-none transition-colors placeholder:text-zinc-400 focus:border-[#06c] focus:ring-1 focus:ring-[#06c]"
+        className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm outline-none transition-colors placeholder:text-dim focus:border-accent focus:ring-1 focus:ring-accent"
       />
-      {localError && <p className="text-xs text-rose-600">{localError}</p>}
+      {localError && <p className="text-xs text-rose-300">{localError}</p>}
       <button
         type="submit"
         disabled={submitting || !address.trim()}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#06c] px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-[#0077ed] disabled:cursor-not-allowed disabled:opacity-50"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-3 py-2 text-sm font-medium text-accent-ink transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
       >
-        {submitting && <Spinner size="sm" className="text-white" />}
+        {submitting && <Spinner size="sm" className="text-accent-ink" />}
         Tambah Wallet
       </button>
     </form>
